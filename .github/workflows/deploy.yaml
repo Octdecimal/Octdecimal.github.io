@@ -40,10 +40,22 @@ jobs:
           # 如果你的 Submodule 是 Private 的，這裡需要 token
           token: ${{ secrets.ACCESS_TOKEN_FOR_QUARTZ }} 
 
+      - name: Diagnose Environment
+        run: |
+          node -v
+          npm -v
+          npx quartz --help
+          ls -la
+
+      - name: Diagnose Quartz CLI
+        run: |
+          npx quartz --help
+          npx quartz plugin --help
+
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 26
           cache: "npm"
           cache-dependency-path: ./package-lock.json
 
