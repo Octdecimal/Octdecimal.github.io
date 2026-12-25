@@ -44,13 +44,7 @@ jobs:
         run: |
           node -v
           npm -v
-          npx quartz --help
           ls -la
-
-      - name: Diagnose Quartz CLI
-        run: |
-          npx quartz --help
-          npx quartz plugin --help
 
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -81,6 +75,11 @@ jobs:
           pwd
           ls -al
           npm ci
+
+      - name: Diagnose Quartz CLI
+        run: |
+          npx quartz --help
+          npx quartz plugin --help
 
       - name: Install Quartz plugins
         working-directory: ./
